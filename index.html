@@ -1,0 +1,1110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Golden Hive — Premium Family Apiary Honey</title>
+  <meta name="description" content="Experience pure, natural, and premium honey harvested directly from our family apiary. Crafted using sustainable beekeeping practices. Discover Wildflower, Acacia, Linden, and Buckwheat honey.">
+  <meta name="keywords" content="honey, natural honey, organic honey, family apiary, premium honey, acacia honey, linden honey, wildflower honey, buckwheat honey">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🍯</text></svg>">
+  
+  <!-- Font Integrations -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap" rel="stylesheet">
+  
+  <!-- Lucide Icons CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/lucide/dist/umd/lucide.min.js"></script>
+
+  <!-- External Stylesheets -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="light-mode">
+
+  <!-- Preloader Screen -->
+  <div id="preloader" class="preloader">
+    <div class="preloader-content">
+      <div class="honeycomb-spinner">
+        <svg class="honeycomb-svg" viewBox="0 0 56 64" width="56" height="64">
+          <path class="hexagon-path" d="M28,2 L54,17 L54,47 L28,62 L2,47 L2,17 Z" fill="none" stroke="var(--color-gold)" stroke-width="3" />
+        </svg>
+        <span class="honey-drop">💧</span>
+      </div>
+      <h2 class="preloader-logo">Golden Hive</h2>
+      <div class="preloader-progress"><div class="progress-bar" id="progress-bar"></div></div>
+    </div>
+  </div>
+
+  <!-- Background Animated Liquid Blobs -->
+  <div class="blob-container">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+  </div>
+
+  <!-- Sticky Navigation Header -->
+  <header class="header sticky-nav">
+    <div class="nav-container">
+      <a href="#home" class="logo-wrapper">
+        <svg class="logo-svg" viewBox="0 0 24 24" width="24" height="24">
+          <path d="M12 2L2 7.5L12 13L22 7.5L12 2Z" fill="var(--color-gold)" />
+          <path d="M2 17L12 22.5L22 17M2 12.25L12 17.75L22 12.25" stroke="var(--color-gold)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+        </svg>
+        <span class="logo-text">Golden Hive</span>
+      </a>
+
+      <!-- Desktop Nav Menu -->
+      <nav class="nav-menu" id="nav-menu">
+        <a href="#home" class="nav-link" data-i18n="nav_home">Home</a>
+        <a href="#shop" class="nav-link" data-i18n="nav_shop">Shop Collection</a>
+        <a href="#about" class="nav-link scroll-link" data-i18n="nav_about">About Us</a>
+        <a href="#reviews" class="nav-link scroll-link" data-i18n="nav_reviews">Reviews</a>
+        <a href="#faq" class="nav-link scroll-link" data-i18n="nav_faq">FAQ</a>
+        <a href="#contact" class="nav-link scroll-link" data-i18n="nav_contact">Contact</a>
+        <a href="#admin" class="nav-link" id="admin-nav-link" style="display: none;" data-i18n="nav_admin">Admin Panel</a>
+      </nav>
+
+      <!-- Nav Actions -->
+      <div class="nav-actions">
+        <!-- Theme Toggle -->
+        <button id="theme-toggle" class="nav-icon-btn" aria-label="Toggle dark/light theme">
+          <i data-lucide="moon" class="theme-icon-dark"></i>
+          <i data-lucide="sun" class="theme-icon-light"></i>
+        </button>
+
+        <!-- Language Switcher -->
+        <div class="lang-switch-container">
+          <button id="lang-btn-en" class="lang-btn active" onclick="switchLanguage('en')">EN</button>
+          <span class="lang-divider">/</span>
+          <button id="lang-btn-ru" class="lang-btn" onclick="switchLanguage('ru')">RU</button>
+        </div>
+
+        <!-- User Profile Action -->
+        <button id="user-toggle" class="nav-icon-btn" aria-label="Open User Dashboard" onclick="handleUserIconClick()">
+          <i data-lucide="user"></i>
+        </button>
+
+        <!-- Cart Trigger -->
+        <button id="cart-toggle" class="nav-icon-btn cart-trigger" aria-label="Open Shopping Cart">
+          <i data-lucide="shopping-bag"></i>
+          <span class="cart-badge" id="cart-badge">0</span>
+        </button>
+
+        <!-- Mobile Menu Trigger -->
+        <button id="mobile-menu-btn" class="nav-icon-btn mobile-menu-btn" aria-label="Toggle Mobile Menu">
+          <i data-lucide="menu" class="menu-icon-open"></i>
+          <i data-lucide="x" class="menu-icon-close"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Sidebar Menu Overlay -->
+  <div id="mobile-sidebar" class="mobile-sidebar">
+    <div class="mobile-sidebar-links">
+      <a href="#home" onclick="toggleMobileMenu()" data-i18n="nav_home">Home</a>
+      <a href="#shop" onclick="toggleMobileMenu()" data-i18n="nav_shop">Shop</a>
+      <a href="#about" onclick="toggleMobileMenu()" data-i18n="nav_about">About Us</a>
+      <a href="#reviews" onclick="toggleMobileMenu()" data-i18n="nav_reviews">Reviews</a>
+      <a href="#account" id="mobile-user-link" onclick="toggleMobileMenu()" data-i18n="nav_account">Account</a>
+      <a href="#admin" id="mobile-admin-link" style="display: none;" onclick="toggleMobileMenu()" data-i18n="nav_admin">Admin Panel</a>
+    </div>
+  </div>
+
+  <main>
+    <!-- PAGE 1: HOME PAGE CONTAINER -->
+    <div id="page-home" class="page-container active">
+      <!-- Hero Section -->
+      <section class="hero-section" id="hero">
+        <div class="hero-container">
+          <div class="hero-text-container reveal">
+            <span class="hero-tagline" data-i18n="hero_subtitle">Family Apiary since 1988</span>
+            <h1 class="hero-title" data-i18n="hero_title">Pure Natural Honey From Our Family Apiary</h1>
+            <p class="hero-description" data-i18n="hero_desc">Elevated taste, raw composition, and organic texture. Experience authentic nature in every drop.</p>
+            <div class="hero-cta-wrapper">
+              <a href="#shop" class="btn btn-primary" data-i18n="hero_cta">Explore Collection</a>
+              <a href="#about" class="btn btn-secondary scroll-link" data-i18n="hero_learn_more">Our Story</a>
+            </div>
+          </div>
+          <div class="hero-image-container reveal">
+            <div class="hero-glass-frame">
+              <img src="assets/hero_honey.png" alt="Premium Golden Hive Honey Jar" class="hero-image">
+              <div class="hero-glow-overlay"></div>
+            </div>
+          </div>
+        </div>
+        <div class="hero-scroll-indicator">
+          <span class="scroll-dot"></span>
+        </div>
+      </section>
+
+      <!-- About Us Section -->
+      <section class="about-section" id="about">
+        <div class="section-container">
+          <div class="section-header reveal">
+            <span class="section-subtitle" data-i18n="about_tag">Our Heritage</span>
+            <h2 class="section-title" data-i18n="about_title">Crafted by Generations</h2>
+          </div>
+
+          <div class="about-grid">
+            <div class="about-image-card glass-card reveal">
+              <img src="assets/about_apiary.png" alt="Golden Hive Family Apiary" class="about-img">
+              <div class="glass-lens-overlay"></div>
+            </div>
+            
+            <div class="about-content-card glass-card reveal">
+              <div class="about-content-inner">
+                <h3 data-i18n="about_heading">A Tradition of Purity</h3>
+                <p data-i18n="about_story_1">Our family apiary is tucked deep inside pristine forest reserves, far from industrial impact. For over three decades, we have committed ourselves to preserving artisanal beekeeping methodologies, ensuring our honey remains completely organic, unfiltered, and raw.</p>
+                <p data-i18n="about_story_2">Every jar of Golden Hive represents a harmonious relationship with nature. We treat our bees with respect, prioritizing hive health above mass production, producing limited batches of highly concentrated, mineral-rich liquid gold.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- History Timeline -->
+          <div class="timeline-container reveal">
+            <div class="timeline-line"></div>
+            <div class="timeline-grid">
+              <div class="timeline-item glass-card">
+                <div class="timeline-year">1988</div>
+                <h4 data-i18n="about_achievement_1">Founding Year</h4>
+                <p data-i18n="about_achievement_1_desc">First hives placed in the Altai woodlands with 10 bee families.</p>
+              </div>
+              <div class="timeline-item glass-card">
+                <div class="timeline-year">2010</div>
+                <h4 data-i18n="about_achievement_2">Eco Certification</h4>
+                <p data-i18n="about_achievement_2_desc">Officially recognized for 100% organic gather fields and chemical-free processing.</p>
+              </div>
+              <div class="timeline-item glass-card">
+                <div class="timeline-year">2026</div>
+                <h4 data-i18n="about_achievement_3">Modern Luxury</h4>
+                <p data-i18n="about_achievement_3_desc">Launching our premium collection worldwide, maintaining the same family-apiary principles.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Featured Products Section -->
+      <section class="products-section" id="products">
+        <div class="section-container">
+          <div class="section-header reveal">
+            <span class="section-subtitle" data-i18n="products_subtitle">Premium Collection</span>
+            <h2 class="section-title" data-i18n="products_featured_title">Featured Nectars</h2>
+          </div>
+
+          <div class="products-grid" id="featured-products-grid">
+            <!-- Dynamic featured items rendered by JS -->
+          </div>
+
+          <div class="view-all-catalog-wrapper reveal">
+            <a href="#shop" class="btn btn-primary" data-i18n="btn_view_full_catalog">View All Products</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Benefits Section -->
+      <section class="benefits-section" id="benefits">
+        <div class="section-container">
+          <div class="section-header reveal">
+            <span class="section-subtitle" data-i18n="ben_subtitle">Pure Standards</span>
+            <h2 class="section-title" data-i18n="ben_title">What Makes Golden Hive Special</h2>
+          </div>
+
+          <div class="benefits-grid">
+            <!-- Benefit 1 -->
+            <div class="benefit-card glass-card reveal">
+              <div class="benefit-icon-wrapper">
+                <svg class="benefit-icon" viewBox="0 0 24 24" width="32" height="32" stroke="var(--color-gold)" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <path d="M12 8l4 4-4 4M8 12h8"></path>
+                </svg>
+              </div>
+              <h3 class="benefit-card-title" data-i18n="ben_1_title">100% Pure & Organic</h3>
+              <p class="benefit-card-desc" data-i18n="ben_1_desc">No processing, no filtering. Directly from comb to jar to retain vital nutrients and natural enzymes.</p>
+            </div>
+
+            <!-- Benefit 2 -->
+            <div class="benefit-card glass-card reveal">
+              <div class="benefit-icon-wrapper">
+                <svg class="benefit-icon" viewBox="0 0 24 24" width="32" height="32" stroke="var(--color-gold)" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                </svg>
+              </div>
+              <h3 class="benefit-card-title" data-i18n="ben_2_title">Zero Additives</h3>
+              <p class="benefit-card-desc" data-i18n="ben_2_desc">Free from artificial syrups, sugars, preservatives, or colorants. Pure, natural honey taste.</p>
+            </div>
+
+            <!-- Benefit 3 -->
+            <div class="benefit-card glass-card reveal">
+              <div class="benefit-icon-wrapper">
+                <svg class="benefit-icon" viewBox="0 0 24 24" width="32" height="32" stroke="var(--color-gold)" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M22 12h-4l-3 9L9 3l-3 9H2"></path>
+                </svg>
+              </div>
+              <h3 class="benefit-card-title" data-i18n="ben_3_title">Fresh Harvest</h3>
+              <p class="benefit-card-desc" data-i18n="ben_3_desc">Packed in small seasonal batches immediately after harvest to maintain its delicate raw aroma.</p>
+            </div>
+
+            <!-- Benefit 4 -->
+            <div class="benefit-card glass-card reveal">
+              <div class="benefit-icon-wrapper">
+                <svg class="benefit-icon" viewBox="0 0 24 24" width="32" height="32" stroke="var(--color-gold)" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="1" y="3" width="15" height="13"></rect>
+                  <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon>
+                  <circle cx="5.5" cy="18.5" r="2.5"></circle>
+                  <circle cx="18.5" cy="18.5" r="2.5"></circle>
+                </svg>
+              </div>
+              <h3 class="benefit-card-title" data-i18n="ben_4_title">Fast Safe Delivery</h3>
+              <p class="benefit-card-desc" data-i18n="ben_4_desc">Carefully packaged in premium secure double-wall protective cartons and delivered directly to your doorstep.</p>
+            </div>
+
+            <!-- Benefit 5 -->
+            <div class="benefit-card glass-card reveal">
+              <div class="benefit-icon-wrapper">
+                <svg class="benefit-icon" viewBox="0 0 24 24" width="32" height="32" stroke="var(--color-gold)" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                </svg>
+              </div>
+              <h3 class="benefit-card-title" data-i18n="ben_5_title">Premium Quality</h3>
+              <p class="benefit-card-desc" data-i18n="ben_5_desc">Luxurious taste density and aesthetic packaging, perfect for high-end dining or exquisite gifting.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Reviews Testimonials Section -->
+      <section class="reviews-section" id="reviews">
+        <div class="section-container">
+          <div class="section-header reveal">
+            <span class="section-subtitle" data-i18n="rev_subtitle">Customer Stories</span>
+            <h2 class="section-title" data-i18n="rev_title">Loved by Gourmands</h2>
+          </div>
+
+          <div class="reviews-carousel-outer reveal">
+            <!-- Slider Track -->
+            <div class="reviews-carousel-container" id="reviews-carousel">
+              <!-- Rendered dynamically from DB reviews list -->
+            </div>
+
+            <!-- Slider Controls -->
+            <div class="carousel-controls">
+              <button id="carousel-prev" class="nav-icon-btn slider-control" aria-label="Previous Review">
+                <i data-lucide="chevron-left"></i>
+              </button>
+              <div class="carousel-indicators" id="carousel-indicators"></div>
+              <button id="carousel-next" class="nav-icon-btn slider-control" aria-label="Next Review">
+                <i data-lucide="chevron-right"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ Accordion Section -->
+      <section class="faq-section" id="faq">
+        <div class="section-container">
+          <div class="section-header reveal">
+            <span class="section-subtitle" data-i18n="faq_subtitle">Common Questions</span>
+            <h2 class="section-title" data-i18n="faq_title">Answering Your Questions</h2>
+          </div>
+
+          <div class="faq-accordion-container reveal">
+            <!-- FAQ 1 -->
+            <div class="faq-item glass-card">
+              <button class="faq-header" aria-expanded="false">
+                <span class="faq-question" data-i18n="faq_q1">Why does honey crystallize, and what should I do?</span>
+                <i data-lucide="plus" class="faq-toggle-icon"></i>
+              </button>
+              <div class="faq-body">
+                <div class="faq-content">
+                  <p data-i18n="faq_a1">Crystallization is a completely natural process that proves the honey is raw and unfiltered. If you prefer it liquid, gently place the jar in a warm water bath (below 40°C or 104°F) for a few minutes. Avoid microwave usage as high heat destroys beneficial enzymes.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- FAQ 2 -->
+            <div class="faq-item glass-card">
+              <button class="faq-header" aria-expanded="false">
+                <span class="faq-question" data-i18n="faq_q2">What is the shelf life of raw honey?</span>
+                <i data-lucide="plus" class="faq-toggle-icon"></i>
+              </button>
+              <div class="faq-body">
+                <div class="faq-content">
+                  <p data-i18n="faq_a2">Raw honey practically never expires. Archaeologists have discovered pots of honey in ancient Egyptian tombs that are thousands of years old and still perfectly edible. Keep the jar tightly closed and stored in a cool, dry place away from direct sunlight.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- FAQ 3 -->
+            <div class="faq-item glass-card">
+              <button class="faq-header" aria-expanded="false">
+                <span class="faq-question" data-i18n="faq_q3">Can infants consume raw honey?</span>
+                <i data-lucide="plus" class="faq-toggle-icon"></i>
+              </button>
+              <div class="faq-body">
+                <div class="faq-content">
+                  <p data-i18n="faq_a3">No, infants under 1 year of age should not consume raw honey. It contains natural wild spores that young digestive systems cannot process, which could lead to infant botulism. For children over one year and adults, it is completely safe and healthy.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- FAQ 4 -->
+            <div class="faq-item glass-card">
+              <button class="faq-header" aria-expanded="false">
+                <span class="faq-question" data-i18n="faq_q4">Is your honey cruelty-free and sustainable?</span>
+                <i data-lucide="plus" class="faq-toggle-icon"></i>
+              </button>
+              <div class="faq-body">
+                <div class="faq-content">
+                  <p data-i18n="faq_a4">Absolutely. We practice ethical, sustainable beekeeping. We never feed our bees sugar syrup during collection periods, we leave enough honey in the hives for bees to comfortably survive winter, and we use zero chemical treatments in our apiary.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact & Map Section -->
+      <section class="contact-section" id="contact">
+        <div class="section-container">
+          <div class="section-header reveal">
+            <span class="section-subtitle" data-i18n="contact_subtitle">Get in Touch</span>
+            <h2 class="section-title" data-i18n="contact_title">We'd Love to Hear From You</h2>
+          </div>
+
+          <div class="contact-grid">
+            <!-- Contact Form Panel -->
+            <div class="contact-form-card glass-card reveal">
+              <h3 data-i18n="contact_form_header">Send a Message</h3>
+              <form id="contact-form" onsubmit="handleContactSubmit(event)">
+                <div class="form-group">
+                  <input type="text" id="contact-name" class="form-input" required placeholder=" ">
+                  <label for="contact-name" class="form-label" data-i18n="contact_form_name">Full Name</label>
+                </div>
+                <div class="form-group">
+                  <input type="email" id="contact-email" class="form-input" required placeholder=" ">
+                  <label for="contact-email" class="form-label" data-i18n="contact_form_email">Email Address</label>
+                </div>
+                <div class="form-group">
+                  <textarea id="contact-message" class="form-input form-textarea" required placeholder=" "></textarea>
+                  <label for="contact-message" class="form-label" data-i18n="contact_form_msg">Your Message</label>
+                </div>
+                <button type="submit" class="btn btn-primary form-submit-btn" id="contact-submit" data-i18n="contact_form_send">Send Message</button>
+              </form>
+            </div>
+
+            <!-- Contact Info & Map Panel -->
+            <div class="contact-info-card glass-card reveal">
+              <div class="info-list">
+                <div class="info-item">
+                  <i data-lucide="map-pin" class="info-icon"></i>
+                  <div class="info-details">
+                    <h4 data-i18n="contact_info_address_title">Apiary Address</h4>
+                    <p data-i18n="contact_address">Altai Valley Reserves, Apiary Zone 4B, Soloneshensky District, Russia</p>
+                  </div>
+                </div>
+                <div class="info-item">
+                  <i data-lucide="phone" class="info-icon"></i>
+                  <div class="info-details">
+                    <h4 data-i18n="contact_info_phone_title">Phone Number</h4>
+                    <p><a href="tel:+79998887766" class="contact-link" data-i18n="contact_phone">+7 (999) 888-77-66</a></p>
+                  </div>
+                </div>
+                <div class="info-item">
+                  <i data-lucide="mail" class="info-icon"></i>
+                  <div class="info-details">
+                    <h4 data-i18n="contact_info_email_title">Email Address</h4>
+                    <p><a href="mailto:hello@goldenhive.premium" class="contact-link" data-i18n="contact_email">hello@goldenhive.premium</a></p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Embedded Google Map -->
+              <div class="map-wrapper glass-card">
+                <iframe 
+                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d37449.69752834371!2d84.3216834!3d51.6508985!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x42c3d0c9f131a31d%3A0xc3b8ad786e680b5!2sSoloneshnoye%2C%20Altai%20Krai%2C%20Russia!5e0!3m2!1sen!2sus!4v1716200000000!5m2!1sen!2sus"
+                  class="google-map"
+                  allowfullscreen="" 
+                  loading="lazy" 
+                  referrerpolicy="no-referrer-when-downgrade"
+                  title="Google Map of Golden Hive Apiary Region">
+                </iframe>
+                <div class="map-glass-mask"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- PAGE 2: SHOP PAGE CONTAINER -->
+    <div id="page-shop" class="page-container">
+      <div class="section-container">
+        <div class="section-header">
+          <span class="section-subtitle" data-i18n="shop_subtitle">Premium Catalog</span>
+          <h2 class="section-title" data-i18n="shop_title">Our Pure Seasonal Harvest</h2>
+        </div>
+
+        <div class="shop-layout">
+          <!-- Filter sidebar (Glass panel) -->
+          <aside class="shop-sidebar glass-card">
+            <h3 data-i18n="shop_filter_title">Filters</h3>
+            <div class="filter-group">
+              <label for="shop-search" data-i18n="shop_search_label">Search</label>
+              <input type="text" id="shop-search" class="form-input" placeholder="Search nectars..." data-i18n="shop_search_placeholder">
+            </div>
+            
+            <div class="filter-group">
+              <label data-i18n="shop_type_label">Honey Type</label>
+              <div class="filter-options">
+                <button class="filter-btn active" data-type="all" data-i18n="type_all">All Honey</button>
+                <button class="filter-btn" data-type="mono-floral" data-i18n="type_mono">Mono-floral</button>
+                <button class="filter-btn" data-type="poly-floral" data-i18n="type_poly">Poly-floral</button>
+                <button class="filter-btn" data-type="herbal" data-i18n="type_herbal">Herbal</button>
+              </div>
+            </div>
+
+            <div class="filter-group">
+              <label for="shop-price-range" data-i18n="shop_price_label">Max Price</label>
+              <div class="price-range-values">
+                <span id="price-range-min">$0 / 0 ₽</span>
+                <span id="price-range-val">$40 / 3200 ₽</span>
+              </div>
+              <input type="range" id="shop-price-range" min="0" max="40" step="1" value="40">
+            </div>
+
+            <div class="filter-group">
+              <label for="shop-sort" data-i18n="shop_sort_label">Sort By</label>
+              <select id="shop-sort" class="form-select">
+                <option value="popularity" data-i18n="sort_pop">Bestselling</option>
+                <option value="price-asc" data-i18n="sort_price_asc">Price: Low to High</option>
+                <option value="price-desc" data-i18n="sort_price_desc">Price: High to Low</option>
+                <option value="rating" data-i18n="sort_rating">Rating</option>
+              </select>
+            </div>
+            
+            <button class="btn btn-secondary btn-full-width" id="reset-filters" data-i18n="btn_reset_filters">Reset Filters</button>
+          </aside>
+
+          <!-- Shop Catalog Grid -->
+          <div class="shop-content">
+            <div class="catalog-results-header">
+              <span id="catalog-count-text">Showing 0 products</span>
+            </div>
+            <div class="shop-grid" id="shop-grid">
+              <!-- Rendered dynamically -->
+            </div>
+            
+            <!-- Pagination -->
+            <div class="pagination" id="shop-pagination">
+              <!-- Rendered dynamically -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PAGE 3: CHECKOUT PAGE CONTAINER -->
+    <div id="page-checkout" class="page-container">
+      <div class="section-container">
+        <div class="section-header">
+          <span class="section-subtitle" data-i18n="checkout_subtitle">Secure Checkout</span>
+          <h2 class="section-title" data-i18n="checkout_title">Complete Your Order</h2>
+        </div>
+
+        <div class="checkout-layout">
+          <!-- Billing Details Form -->
+          <div class="checkout-form-card glass-card">
+            <h3 data-i18n="checkout_form_header">Billing & Delivery Details</h3>
+            <form id="checkout-form" onsubmit="handleCheckoutSubmit(event)">
+              <div class="form-grid">
+                <div class="form-group">
+                  <input type="text" id="checkout-name" class="form-input" required placeholder=" ">
+                  <label for="checkout-name" class="form-label" data-i18n="checkout_form_name">Full Name</label>
+                </div>
+                <div class="form-group">
+                  <input type="email" id="checkout-email" class="form-input" required placeholder=" ">
+                  <label for="checkout-email" class="form-label" data-i18n="checkout_form_email">Email Address</label>
+                </div>
+              </div>
+              <div class="form-grid">
+                <div class="form-group">
+                  <input type="text" id="checkout-phone" class="form-input" required placeholder=" ">
+                  <label for="checkout-phone" class="form-label" data-i18n="checkout_form_phone">Phone Number</label>
+                </div>
+                <div class="form-group">
+                  <input type="text" id="checkout-address" class="form-input" required placeholder=" ">
+                  <label for="checkout-address" class="form-label" data-i18n="checkout_form_address">Delivery Address</label>
+                </div>
+              </div>
+
+              <h3 class="payment-title" data-i18n="payment_header">Payment Method (Demo Mode)</h3>
+              <div class="card-details-box glass-card">
+                <div class="form-group">
+                  <input type="text" id="payment-card" class="form-input" required placeholder=" " maxlength="19">
+                  <label for="payment-card" class="form-label" data-i18n="payment_card_num">Card Number</label>
+                </div>
+                <div class="form-grid">
+                  <div class="form-group">
+                    <input type="text" id="payment-expiry" class="form-input" required placeholder="MM/YY" maxlength="5">
+                    <label for="payment-expiry" class="form-label" data-i18n="payment_expiry">Expiry Date</label>
+                  </div>
+                  <div class="form-group">
+                    <input type="password" id="payment-cvv" class="form-input" required placeholder=" " maxlength="3">
+                    <label for="payment-cvv" class="form-label" data-i18n="payment_cvv">CVV</label>
+                  </div>
+                </div>
+              </div>
+              <button type="submit" class="btn btn-primary checkout-confirm-btn" data-i18n="btn_confirm_purchase">Confirm Purchase</button>
+            </form>
+          </div>
+
+          <!-- Order Summary Card -->
+          <div class="checkout-summary-card glass-card">
+            <h3 data-i18n="checkout_summary_title">Order Summary</h3>
+            <div id="checkout-summary-items" class="checkout-items-list">
+              <!-- Rendered dynamically -->
+            </div>
+            <div class="checkout-totals">
+              <div class="checkout-total-row">
+                <span data-i18n="checkout_subtotal">Subtotal</span>
+                <span id="checkout-subtotal">$0.00</span>
+              </div>
+              <div class="checkout-total-row">
+                <span data-i18n="checkout_delivery">Delivery</span>
+                <span data-i18n="checkout_free">FREE</span>
+              </div>
+              <div class="checkout-total-row total-row">
+                <span data-i18n="checkout_total">Total</span>
+                <span id="checkout-total">$0.00</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PAGE 4: USER DASHBOARD PAGE CONTAINER -->
+    <div id="page-account" class="page-container">
+      <div class="section-container">
+        <div class="section-header">
+          <span class="section-subtitle" data-i18n="dash_subtitle">Member Area</span>
+          <h2 class="section-title" id="dash-welcome">Welcome Back</h2>
+        </div>
+
+        <div class="dashboard-layout">
+          <!-- Sidebar Nav Tabs -->
+          <aside class="dashboard-sidebar glass-card">
+            <div class="user-profile-summary">
+              <div class="user-avatar" id="dash-avatar">U</div>
+              <h3 id="dash-username">username</h3>
+              <p id="dash-joined">Joined: </p>
+            </div>
+            <div class="dashboard-menu">
+              <button class="dash-tab-btn active" data-tab="profile" data-i18n="dash_tab_profile">Edit Profile</button>
+              <button class="dash-tab-btn" data-tab="password" data-i18n="dash_tab_password">Change Password</button>
+              <button class="dash-tab-btn" data-tab="favorites" data-i18n="dash_tab_favorites">Wishlist</button>
+              <button class="dash-tab-btn" data-tab="viewed" data-i18n="dash_tab_viewed">Recently Viewed</button>
+              <button class="dash-tab-btn" data-tab="orders" data-i18n="dash_tab_orders">Order History</button>
+              <button class="dash-tab-btn logout-btn" onclick="handleLogout()" data-i18n="dash_tab_logout">Log Out</button>
+            </div>
+          </aside>
+
+          <!-- Tab Contents -->
+          <div class="dashboard-content glass-card">
+            <!-- Edit Profile Tab -->
+            <div class="dash-tab-content active" id="tab-profile">
+              <h3 data-i18n="profile_details_header">Account Details</h3>
+              <form id="profile-edit-form" onsubmit="handleProfileUpdate(event)">
+                <div class="form-group">
+                  <input type="text" id="edit-username" class="form-input" required placeholder=" ">
+                  <label for="edit-username" class="form-label" data-i18n="profile_username">Username</label>
+                </div>
+                <div class="form-group">
+                  <input type="email" id="edit-email" class="form-input" required placeholder=" ">
+                  <label for="edit-email" class="form-label" data-i18n="profile_email">Email Address</label>
+                </div>
+                <button type="submit" class="btn btn-primary" data-i18n="btn_save_changes">Save Changes</button>
+              </form>
+              <div class="status-msg" id="profile-status"></div>
+            </div>
+
+            <!-- Change Password Tab -->
+            <div class="dash-tab-content" id="tab-password">
+              <h3 data-i18n="change_pw_header">Change Password</h3>
+              <form id="password-change-form" onsubmit="handlePasswordChange(event)">
+                <div class="form-group">
+                  <input type="password" id="pw-old" class="form-input" required placeholder=" ">
+                  <label for="pw-old" class="form-label" data-i18n="pw_current">Current Password</label>
+                </div>
+                <div class="form-group">
+                  <input type="password" id="pw-new" class="form-input" required placeholder=" ">
+                  <label for="pw-new" class="form-label" data-i18n="pw_new">New Password</label>
+                  <div class="pw-strength-meter"><div class="meter-bar" id="pw-strength-bar-edit"></div></div>
+                  <span class="strength-label" id="pw-strength-text-edit"></span>
+                </div>
+                <button type="submit" class="btn btn-primary" data-i18n="btn_update_password">Update Password</button>
+              </form>
+              <div class="status-msg" id="password-status"></div>
+            </div>
+
+            <!-- Wishlist Tab -->
+            <div class="dash-tab-content" id="tab-favorites">
+              <h3 data-i18n="wishlist_header">Your Favorites</h3>
+              <div class="favorites-grid-layout" id="favorites-grid">
+                <!-- Rendered dynamically -->
+              </div>
+            </div>
+
+            <!-- Recently Viewed Tab -->
+            <div class="dash-tab-content" id="tab-viewed">
+              <h3 data-i18n="recent_header">Recently Viewed Products</h3>
+              <div class="favorites-grid-layout" id="recently-viewed-grid">
+                <!-- Rendered dynamically -->
+              </div>
+            </div>
+
+            <!-- Order History Tab -->
+            <div class="dash-tab-content" id="tab-orders">
+              <h3 data-i18n="orders_header">Order History</h3>
+              <div class="table-wrapper">
+                <table class="dashboard-table">
+                  <thead>
+                    <tr>
+                      <th data-i18n="th_order_id">Order ID</th>
+                      <th data-i18n="th_date">Date</th>
+                      <th data-i18n="th_total">Total</th>
+                      <th data-i18n="th_status">Status</th>
+                    </tr>
+                  </thead>
+                  <tbody id="orders-history-list">
+                    <!-- Rendered dynamically -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PAGE 5: ADMIN DASHBOARD PAGE CONTAINER -->
+    <div id="page-admin" class="page-container">
+      <div class="section-container">
+        <div class="section-header">
+          <span class="section-subtitle">Admin Control Panel</span>
+          <h2 class="section-title">Store Administration</h2>
+        </div>
+
+        <div class="admin-layout">
+          <!-- Left Sidebar Menu -->
+          <aside class="admin-sidebar glass-card">
+            <div class="admin-menu">
+              <button class="admin-tab-btn active" data-tab="admin-users">Manage Users</button>
+              <button class="admin-tab-btn" data-tab="admin-orders">Manage Orders</button>
+              <button class="admin-tab-btn" data-tab="admin-products">Manage Products</button>
+              <button class="admin-tab-btn" data-tab="admin-reviews">Manage Reviews</button>
+            </div>
+          </aside>
+
+          <!-- Tab Contents -->
+          <div class="admin-content glass-card">
+            <!-- Users Console -->
+            <div class="admin-tab-content active" id="tab-admin-users">
+              <div class="admin-content-header">
+                <h3>Users List</h3>
+                <input type="text" id="admin-user-search" class="form-input search-bar" placeholder="Search users by name/email...">
+              </div>
+              <div class="table-wrapper">
+                <table class="admin-table">
+                  <thead>
+                    <tr>
+                      <th>ID</th>
+                      <th>Username</th>
+                      <th>Email</th>
+                      <th>Role</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="admin-users-list">
+                    <!-- Rendered dynamically -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Orders Console -->
+            <div class="admin-tab-content" id="tab-admin-orders">
+              <div class="admin-content-header">
+                <h3>Customer Orders</h3>
+              </div>
+              <div class="table-wrapper">
+                <table class="admin-table">
+                  <thead>
+                    <tr>
+                      <th>Order ID</th>
+                      <th>Customer</th>
+                      <th>Items</th>
+                      <th>Total</th>
+                      <th>Status</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="admin-orders-list">
+                    <!-- Rendered dynamically -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Products Console -->
+            <div class="admin-tab-content" id="tab-admin-products">
+              <div class="admin-content-header">
+                <h3>Product Inventory</h3>
+                <button class="btn btn-primary" onclick="showAddProductModal()">Add New Product</button>
+              </div>
+              <div class="table-wrapper">
+                <table class="admin-table">
+                  <thead>
+                    <tr>
+                      <th>ID</th>
+                      <th>Image</th>
+                      <th>Name (EN/RU)</th>
+                      <th>Price (USD/RUB)</th>
+                      <th>Type</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="admin-products-list">
+                    <!-- Rendered dynamically -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Reviews Console -->
+            <div class="admin-tab-content" id="tab-admin-reviews">
+              <div class="admin-content-header">
+                <h3>Customer Reviews</h3>
+              </div>
+              <div class="table-wrapper">
+                <table class="admin-table">
+                  <thead>
+                    <tr>
+                      <th>Author</th>
+                      <th>Rating</th>
+                      <th>Comment (EN)</th>
+                      <th>Visible</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="admin-reviews-list">
+                    <!-- Rendered dynamically -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Shopping Cart Sidebar Drawer -->
+    <div id="cart-sidebar-overlay" class="cart-sidebar-overlay"></div>
+    <aside id="cart-sidebar" class="cart-sidebar glass-card">
+      <div class="cart-sidebar-header">
+        <h2 data-i18n="cart_title">Your Basket</h2>
+        <button id="cart-close" class="nav-icon-btn" aria-label="Close cart">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+
+      <!-- Scrollable Cart Items Container -->
+      <div class="cart-items-wrapper" id="cart-items-wrapper">
+        <!-- Rendered dynamically by Javascript -->
+        <div class="empty-cart-state" id="empty-cart-state">
+          <i data-lucide="shopping-cart" class="empty-cart-icon"></i>
+          <p data-i18n="cart_empty">Your shopping cart is empty.</p>
+          <a href="#shop" class="btn btn-secondary" onclick="closeCart()" data-i18n="cart_shop_now">Shop Collection</a>
+        </div>
+        <div class="cart-items-list" id="cart-items-list"></div>
+      </div>
+
+      <!-- Checkout calculation block -->
+      <div class="cart-footer" id="cart-footer">
+        <div class="cart-footer-row">
+          <span data-i18n="cart_subtotal">Subtotal</span>
+          <span id="cart-subtotal">$0.00</span>
+        </div>
+        <div class="cart-footer-row">
+          <span data-i18n="cart_delivery">Delivery</span>
+          <span id="cart-delivery" data-i18n="cart_free">FREE</span>
+        </div>
+        <div class="cart-footer-row total-row">
+          <span data-i18n="cart_total">Total</span>
+          <span id="cart-total">$0.00</span>
+        </div>
+        <button class="btn btn-primary checkout-btn" onclick="navigateToCheckout()" data-i18n="cart_checkout">Proceed to Checkout</button>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Sticky Back-to-Top Button -->
+  <button id="back-to-top" class="back-to-top btn-primary reveal" aria-label="Scroll to Top">
+    <i data-lucide="arrow-up"></i>
+  </button>
+
+  <!-- Footer Section -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-brand">
+        <a href="#home" class="logo-wrapper">
+          <svg class="logo-svg" viewBox="0 0 24 24" width="24" height="24">
+            <path d="M12 2L2 7.5L12 13L22 7.5L12 2Z" fill="var(--color-gold)" />
+            <path d="M2 17L12 22.5L22 17M2 12.25L12 17.75L22 12.25" stroke="var(--color-gold)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+          </svg>
+          <span class="logo-text">Golden Hive</span>
+        </a>
+        <p class="brand-bio" data-i18n="footer_bio">Indulge in the finest natural nectar, crafted by generations of ethical and sustainable beekeeping.</p>
+      </div>
+
+      <div class="footer-links-grid">
+        <div class="footer-column">
+          <h4 data-i18n="footer_col_explore">Explore</h4>
+          <a href="#about" class="scroll-link" data-i18n="nav_about">About Us</a>
+          <a href="#shop" data-i18n="nav_products">Products</a>
+          <a href="#benefits" class="scroll-link" data-i18n="nav_benefits">Benefits</a>
+        </div>
+        <div class="footer-column">
+          <h4 data-i18n="footer_col_support">Support</h4>
+          <a href="#faq" class="scroll-link" data-i18n="nav_faq">FAQ</a>
+          <a href="#contact" class="scroll-link" data-i18n="nav_contact">Contact</a>
+          <a href="#" data-i18n="footer_shipping">Shipping Policy</a>
+        </div>
+        <div class="footer-column">
+          <h4 data-i18n="footer_col_connect">Connect</h4>
+          <div class="social-links">
+            <a href="#" aria-label="Instagram"><i data-lucide="instagram"></i></a>
+            <a href="#" aria-label="Facebook"><i data-lucide="facebook"></i></a>
+            <a href="#" aria-label="Twitter"><i data-lucide="twitter"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="footer-bottom">
+      <div class="footer-bottom-container">
+        <p class="copyright">&copy; <span id="footer-year">2026</span> Golden Hive. <span data-i18n="footer_rights">All rights reserved.</span></p>
+        <p class="agency-credit" data-i18n="footer_credit">Designed to inspire luxury.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Contact Form Submit Success Modal Dialog -->
+  <div id="contact-success-modal" class="modal-overlay">
+    <div class="modal-card glass-card">
+      <div class="modal-icon-wrapper">
+        <i data-lucide="check-circle" class="modal-icon"></i>
+      </div>
+      <h3 id="modal-title" data-i18n="modal_success_title">Message Sent!</h3>
+      <p id="modal-desc" data-i18n="modal_success_desc">Thank you for reaching out. We will get back to you within 24 hours.</p>
+      <button class="btn btn-primary modal-btn" onclick="closeSuccessModal()" data-i18n="modal_close_btn">Perfect</button>
+    </div>
+  </div>
+
+  <!-- Product Detail Modal Overlay -->
+  <div id="product-detail-modal" class="modal-overlay">
+    <div class="product-modal-card glass-card">
+      <button class="modal-close-btn-round" onclick="closeProductModal()" aria-label="Close modal">
+        <i data-lucide="x"></i>
+      </button>
+      <div class="product-modal-grid">
+        <div class="product-modal-image-box">
+          <img src="" id="modal-product-img" alt="Honey Product">
+          <div class="modal-lens-overlay"></div>
+        </div>
+        <div class="product-modal-info-box">
+          <span class="product-type-tag" id="modal-product-type">Mono-floral</span>
+          <h2 id="modal-product-title">Wildflower Honey</h2>
+          <div class="modal-stars-rating" id="modal-product-rating">★★★★★ (24)</div>
+          <p id="modal-product-desc">Full sensory description goes here...</p>
+          
+          <div class="modal-product-specs">
+            <p><strong>Harvest:</strong> <span id="modal-product-harvest">2025</span></p>
+            <p><strong>Weight:</strong> <span id="modal-product-weight">500g</span></p>
+            <p><strong>Ingredients:</strong> <span id="modal-product-ingredients">100% Pure Honey</span></p>
+            <p><strong>Profile:</strong> <span id="modal-product-specs-notes">Meadow flowers</span></p>
+          </div>
+
+          <div class="product-modal-footer">
+            <div class="modal-product-price" id="modal-product-price">$18.00</div>
+            <div class="quantity-control-modal">
+              <button class="qty-btn" id="modal-qty-dec">-</button>
+              <span id="modal-qty-val">1</span>
+              <button class="qty-btn" id="modal-qty-inc">+</button>
+            </div>
+          </div>
+
+          <div class="product-modal-buttons">
+            <button class="btn btn-primary flex-1" id="modal-btn-buy" onclick="handleModalBuyNow()">Buy Now</button>
+            <button class="btn btn-secondary flex-1" id="modal-btn-cart" onclick="handleModalAddToCart()">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Auth Modal Overlay -->
+  <div id="auth-modal" class="modal-overlay">
+    <div class="auth-card glass-card">
+      <button class="modal-close-btn-round" onclick="closeAuthModal()" aria-label="Close modal">
+        <i data-lucide="x"></i>
+      </button>
+      
+      <!-- Tabs header -->
+      <div class="auth-tabs">
+        <button class="auth-tab-btn active" id="tab-btn-login" onclick="switchAuthTab('login')" data-i18n="auth_login_tab">Log In</button>
+        <button class="auth-tab-btn" id="tab-btn-register" onclick="switchAuthTab('register')" data-i18n="auth_register_tab">Sign Up</button>
+      </div>
+
+      <!-- Login panel -->
+      <div class="auth-panel active" id="auth-panel-login">
+        <form id="login-form" onsubmit="handleLoginSubmit(event)">
+          <div class="form-group">
+            <input type="text" id="login-user" class="form-input" required placeholder=" ">
+            <label for="login-user" class="form-label" data-i18n="auth_user_email">Username or Email</label>
+          </div>
+          <div class="form-group">
+            <input type="password" id="login-pass" class="form-input" required placeholder=" ">
+            <label for="login-pass" class="form-label" data-i18n="auth_password">Password</label>
+          </div>
+          <div class="remember-checkbox-group">
+            <input type="checkbox" id="login-remember">
+            <label for="login-remember" data-i18n="auth_remember">Remember me</label>
+          </div>
+          <button type="submit" class="btn btn-primary btn-full-width" data-i18n="auth_login_btn">Log In</button>
+        </form>
+        <div class="auth-error" id="login-error"></div>
+      </div>
+
+      <!-- Register panel -->
+      <div class="auth-panel" id="auth-panel-register">
+        <form id="register-form" onsubmit="handleRegisterSubmit(event)">
+          <div class="form-group">
+            <input type="text" id="register-user" class="form-input" required placeholder=" ">
+            <label for="register-user" class="form-label" data-i18n="auth_username">Username</label>
+            <span class="field-validation-msg" id="val-user-msg"></span>
+          </div>
+          <div class="form-group">
+            <input type="email" id="register-email" class="form-input" required placeholder=" ">
+            <label for="register-email" class="form-label" data-i18n="auth_email">Email Address</label>
+            <span class="field-validation-msg" id="val-email-msg"></span>
+          </div>
+          <div class="form-group">
+            <input type="password" id="register-pass" class="form-input" required placeholder=" ">
+            <label for="register-pass" class="form-label" data-i18n="auth_password">Password</label>
+            <div class="pw-strength-meter"><div class="meter-bar" id="pw-strength-bar"></div></div>
+            <span class="strength-label" id="pw-strength-text"></span>
+          </div>
+          <div class="form-group">
+            <input type="password" id="register-confirm" class="form-input" required placeholder=" ">
+            <label for="register-confirm" class="form-label" data-i18n="auth_confirm_pass">Confirm Password</label>
+            <span class="field-validation-msg" id="val-confirm-msg"></span>
+          </div>
+          <button type="submit" class="btn btn-primary btn-full-width" id="btn-register-submit" disabled data-i18n="auth_register_btn">Register</button>
+        </form>
+        <div class="auth-error" id="register-error"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin Add/Edit Product Modal -->
+  <div id="admin-product-modal" class="modal-overlay">
+    <div class="admin-product-card glass-card">
+      <button class="modal-close-btn-round" onclick="closeAddProductModal()" aria-label="Close modal">
+        <i data-lucide="x"></i>
+      </button>
+      <h3 id="admin-prod-modal-title">Add New Product</h3>
+      <form id="admin-product-form" onsubmit="handleAdminProductSubmit(event)">
+        <input type="hidden" id="admin-prod-edit-id">
+        <div class="form-grid">
+          <div class="form-group">
+            <input type="text" id="admin-prod-id" class="form-input" required placeholder=" ">
+            <label for="admin-prod-id" class="form-label">Product ID (slug)</label>
+          </div>
+          <div class="form-group">
+            <input type="text" id="admin-prod-img" class="form-input" required placeholder="assets/wildflower_honey.png">
+            <label for="admin-prod-img" class="form-label">Image Path</label>
+          </div>
+        </div>
+        <div class="form-grid">
+          <div class="form-group">
+            <input type="text" id="admin-prod-name-en" class="form-input" required placeholder=" ">
+            <label for="admin-prod-name-en" class="form-label">Name (EN)</label>
+          </div>
+          <div class="form-group">
+            <input type="text" id="admin-prod-name-ru" class="form-input" required placeholder=" ">
+            <label for="admin-prod-name-ru" class="form-label">Name (RU)</label>
+          </div>
+        </div>
+        <div class="form-grid">
+          <div class="form-group">
+            <input type="number" id="admin-prod-price-usd" class="form-input" step="0.01" required placeholder=" ">
+            <label for="admin-prod-price-usd" class="form-label">Price (USD)</label>
+          </div>
+          <div class="form-group">
+            <input type="number" id="admin-prod-price-rub" class="form-input" required placeholder=" ">
+            <label for="admin-prod-price-rub" class="form-label">Price (RUB)</label>
+          </div>
+        </div>
+        <div class="form-grid">
+          <div class="form-group">
+            <select id="admin-prod-type" class="form-select">
+              <option value="mono-floral">Mono-floral</option>
+              <option value="poly-floral">Poly-floral</option>
+              <option value="herbal">Herbal</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <input type="text" id="admin-prod-weight" class="form-input" required placeholder="500g">
+            <label for="admin-prod-weight" class="form-label">Weight</label>
+          </div>
+        </div>
+        <div class="form-group">
+          <textarea id="admin-prod-desc-en" class="form-input form-textarea" required placeholder=" "></textarea>
+          <label for="admin-prod-desc-en" class="form-label">Description (EN)</label>
+        </div>
+        <div class="form-group">
+          <textarea id="admin-prod-desc-ru" class="form-input form-textarea" required placeholder=" "></textarea>
+          <label for="admin-prod-desc-ru" class="form-label">Description (RU)</label>
+        </div>
+        <button type="submit" class="btn btn-primary btn-full-width" data-i18n="admin_save_prod">Save Product</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Order Completed Success Modal Overlay -->
+  <div id="checkout-success-modal" class="modal-overlay">
+    <div class="checkout-success-card glass-card">
+      <div class="checkmark-animation">
+        <svg class="checkmark-svg" viewBox="0 0 52 52">
+          <circle class="checkmark-circle" cx="26" cy="26" r="25" fill="none"/>
+          <path class="checkmark-check" fill="none" d="M14.1 27.2l7.1 7.2 16.7-16.8"/>
+        </svg>
+      </div>
+      <h3 data-i18n="order_success_title">✔ Order Completed!</h3>
+      <p data-i18n="order_success_desc">Thank you for your order. We are preparing your honey with care.</p>
+      <button class="btn btn-primary" onclick="closeCheckoutSuccess()" data-i18n="order_success_btn">Continue Shopping</button>
+    </div>
+  </div>
+
+  <!-- Toast Notification Bar -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- JavaScript Modules -->
+  <script src="auth.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
